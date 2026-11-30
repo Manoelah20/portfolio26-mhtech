@@ -12,8 +12,11 @@ import {
 } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
 
+type ProjectCategory = 'Todos' | 'Full-Stack & IA' | 'Front-End';
+
 interface Project {
   title: string;
+  category: Exclude<ProjectCategory, 'Todos'>;
   challenge: string;
   solution: string;
   conflict: string;
@@ -28,204 +31,83 @@ interface Project {
   githubUrl: string;
   liveUrl?: string;
   image?: string;
+  hasTests?: boolean;
 }
 
+const categories: ProjectCategory[] = ['Todos', 'Full-Stack & IA', 'Front-End'];
+
 const projects: Project[] = [
-  
   {
-    title: 'Arremate MH — Casa de Leilões Online',
+    title: 'Qdoc — Assistente RAG',
+    category: 'Full-Stack & IA',
     challenge:
-      'Desenvolver uma aplicação web de leilões online com dois perfis de usuários: leiloeiro e licitante, utilizando dados de uma API.',
+      'Buscar informações técnicas em documentos longos gera respostas fora do contexto ou superficiais quando depende apenas de correspondência exata de palavras.',
     solution:
-      'Aplicação desenvolvida com React, TypeScript e Vite, com integração a uma API para disponibilizar os dados dos itens e as funcionalidades da experiência de leilão.',
+      'Pipeline RAG em Python e FastAPI com divisão do texto em chunks com overlap, embeddings vetoriais, ranqueamento por similaridade de cosseno (NumPy) e geração de resposta fundamentada nos trechos recuperados.',
     conflict:
-      'Organizar os fluxos de navegação dos diferentes perfis e integrar os dados da API à interface, mantendo uma experiência clara e responsiva.',
+      'Decisão técnica: usar chunking com sobreposição e exibir as fontes/scores de similaridade evita perder contexto entre trechos e permite auditar de onde veio cada resposta em vez de tratar o modelo como caixa-preta.',
     result:
-      'Aplicação web publicada na Vercel, desenvolvida como desafio técnico para praticar integração entre Front-end e Back-end e construção de uma experiência de leilão online.',
+      'API e interface web com exibição de fontes e nível de confiança, validada por 34 testes automatizados com pytest e execução contínua via GitHub Actions.',
     metrics: {
-      users: 'Dois perfis',
+      users: 'RAG & API Python',
       time: '2026',
-      impact: 'Aplicação publicada',
+      impact: '34 testes + CI',
     },
     tags: [
-      'React',
-      'TypeScript',
-      'Vite',
-      'JavaScript',
-      'API REST',
-      'Node.js',
-      'Express',
-    ],
-    date: '2026',
-    githubUrl: 'https://github.com/Manoelah20/Desafio-Arremate-MH',
-    liveUrl: 'https://desafio-arremate-mh.vercel.app/',
-    image: '/images/arremate-mh.png',
-  },
-
-  {
-    title: 'Invest Simple',
-    challenge:
-      'Desenvolver uma interface para simulação e visualização de dados financeiros.',
-    solution:
-      'Aplicação desenvolvida com Vue.js 2 e Node.js, com implementação de cálculos e apresentação dos resultados em uma interface simples e responsiva.',
-    conflict:
-      'Trabalhar com regras de cálculo e transformar informações financeiras em uma experiência fácil de compreender.',
-    result:
-      'MVP funcional desenvolvido como projeto prático para aplicar conceitos de Front-End, integração com backend e manipulação de dados.',
-    metrics: {
-      users: 'Projeto pessoal',
-      time: '2024',
-      impact: 'MVP funcional',
-    },
-    tags: ['Vue.js 2', 'Node.js', 'JavaScript', 'MVP'],
-    date: '2024',
-    githubUrl: 'https://github.com/Manoelah20/Invest-Simple',
-    liveUrl: 'https://invest-simple-49q7.vercel.app',
-  },
-
-  {
-    title: 'SkyCast Dashboard',
-    challenge:
-      'Criar um dashboard responsivo para consultar e visualizar informações meteorológicas.',
-    solution:
-      'Aplicação desenvolvida em React com integração à API OpenWeather, exibindo dados climáticos de forma organizada e adaptada a diferentes tamanhos de tela.',
-    conflict:
-      'Trabalhar com dados externos, estados de carregamento e tratamento de possíveis erros na comunicação com a API.',
-    result:
-      'Dashboard funcional desenvolvido para praticar integração com APIs REST, componentização, estados assíncronos e construção de interfaces responsivas.',
-    metrics: {
-      users: 'Projeto pessoal',
-      time: '2024',
-      impact: 'Dashboard funcional',
-    },
-    tags: [
-      'React',
-      'JavaScript',
-      'OpenWeather API',
-      'CSS',
-      'REST API',
-    ],
-    date: '2024',
-    githubUrl: 'https://github.com/Manoelah20/SkyCast',
-    liveUrl: 'https://skycastapp-xi.vercel.app',
-  },
-
-  {
-    title: 'SafeShield Mobile',
-    challenge:
-      'Desenvolver uma aplicação mobile para praticar autenticação, navegação e gerenciamento de informações.',
-    solution:
-      'Aplicação mobile desenvolvida com React Native e Expo, com foco em organização da interface, navegação entre telas e experiência do usuário.',
-    conflict:
-      'Adaptar a experiência de uma aplicação web para dispositivos móveis e organizar diferentes fluxos de navegação.',
-    result:
-      'Projeto prático utilizado para aprofundar conhecimentos em React Native, Expo, navegação e desenvolvimento mobile.',
-    metrics: {
-      users: 'Projeto de estudo',
-      time: '2023',
-      impact: 'Aplicação funcional',
-    },
-    tags: [
-      'React Native',
-      'Expo',
-      'TypeScript',
-      'React Navigation',
-    ],
-    date: '2023',
-    githubUrl: 'https://github.com/Manoelah20/safeshield-mobile-App',
-    liveUrl: 'https://safeshield-mobile-app.vercel.app/',
-  },
-
-  {
-    title: 'FinderBox',
-    challenge:
-      'Criar uma interface de busca e comparação de produtos com navegação simples e filtros eficientes.',
-    solution:
-      'Aplicação web desenvolvida com React e Tailwind CSS, com componentes reutilizáveis, busca de produtos, filtros e integração com dados externos.',
-    conflict:
-      'Organizar diferentes estados da interface e manter uma experiência de navegação clara enquanto novas funcionalidades eram adicionadas.',
-    result:
-      'Projeto desenvolvido para praticar componentização, gerenciamento de estado, consumo de APIs e construção de interfaces responsivas.',
-    metrics: {
-      users: 'Projeto pessoal',
-      time: '2025',
-      impact: 'Aplicação funcional',
-    },
-    tags: [
-      'React',
-      'TypeScript',
+      'Python',
+      'FastAPI',
+      'Pydantic',
+      'NumPy',
+      'Google GenAI',
       'Tailwind CSS',
-      'REST API',
-    ],
-    date: '2025',
-    githubUrl: 'https://github.com/Manoelah20/FinderBox',
-    liveUrl: 'https://finder-box.vercel.app',
-  },
-  {
-    title: 'DevBoard',
-    challenge:
-      'Criar um dashboard responsivo para organizar, acompanhar e gerenciar projetos em uma interface centralizada.',
-    solution:
-      'Aplicação desenvolvida com Next.js, React, TypeScript e Tailwind CSS, utilizando componentes reutilizáveis, rotas dinâmicas e gerenciamento de projetos.',
-    conflict:
-      'Organizar o ciclo completo de gerenciamento de projetos, mantendo uma experiência simples e consistente entre desktop e dispositivos móveis.',
-    result:
-      'Dashboard funcional com criação, edição e exclusão de projetos, acompanhamento de progresso, gerenciamento de status, página de detalhes, ações rápidas e suporte a tema claro e escuro.',
-    metrics: {
-      users: 'Projeto pessoal',
-      time: '2026',
-      impact: 'CRUD funcional',
-    },
-    tags: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-    ],
-    date: '2026',
-    githubUrl: 'https://github.com/Manoelah20/DevBoard',
-  },
-
-  {
-    title: 'JobInbox',
-    challenge:
-      'Criar um gerenciador de oportunidades de emprego, cursos e vagas com automação de análise de e-mails e extração de dados.',
-    solution:
-      'Aplicação Angular 21 com Signals, zoneless change detection e standalone components. Design system próprio com CSS custom properties, PWA offline-first com Service Worker, 129 testes com Vitest, CI/CD via GitHub Actions.',
-    conflict:
-      'Adotar Angular moderno (Signals, zoneless), criar design system sem dependências externas, implementar PWA, extração automática de dados de e-mails e garantir cobertura de testes abrangente.',
-    result:
-      'CRUD completo de oportunidades com filtros e export JSON/CSV, Inbox com análise de e-mails e criação automática de vagas, Dashboard com métricas em tempo real, importação em lote, status badges padronizados. 129 testes passando.',
-    metrics: {
-      users: 'Projeto pessoal',
-      time: '2026',
-      impact: '129 testes, PWA, CI/CD',
-    },
-    tags: [
-      'Angular 21',
-      'Signals',
-      'TypeScript',
-      'Vitest',
-      'PWA',
-      'CSS Custom Properties',
+      'pytest',
       'GitHub Actions',
     ],
     date: '2026',
-    githubUrl: 'https://github.com/Manoelah20/JobinBox',
-    liveUrl: 'https://jobin-box.vercel.app',
+    githubUrl: 'https://github.com/Manoelah20/Qdoc',
+    hasTests: true,
   },
+
+  {
+    title: 'NexusFlow SaaS',
+    category: 'Full-Stack & IA',
+    challenge:
+      'Em fluxos orientados a eventos e webhooks, falhas silenciosas, atrasos ou estados mal sincronizados dificultam saber o que foi entregue, reprocessado ou bloqueado.',
+    solution:
+      'Plataforma em TypeScript e React para orquestração de webhooks e automação de eventos com acompanhamento de execuções e painel de telemetria em tempo real.',
+    conflict:
+      'Decisão técnica: modelar estados explícitos de evento e entrega separando visualização de telemetria e ações operacionais evita telas ambíguas quando há múltiplos disparos simultâneos.',
+    result:
+      'Fluxos de automação e monitoramento de eventos reunidos em uma interface responsiva com visibilidade em tempo real do estado de execução.',
+    metrics: {
+      users: 'Eventos & Webhooks',
+      time: '2026',
+      impact: 'Telemetria em tempo real',
+    },
+    tags: [
+      'TypeScript',
+      'React',
+      'Webhooks',
+      'Automação',
+      'Telemetria',
+    ],
+    date: '2026',
+    githubUrl: 'https://github.com/Manoelah20/nexusflow-saas',
+  },
+
   {
     title: 'Accessibility Lab',
+    category: 'Full-Stack & IA',
     challenge:
-      'Criar uma ferramenta para auditar aplicações web e identificar problemas de acessibilidade de forma objetiva.',
+      'Identificar falhas de acessibilidade apenas no fim do desenvolvimento ou sem critério de prioridade atrasa correções e deixa problemas reais de navegação e contraste passarem.',
     solution:
-      'Aplicação desenvolvida com Next.js, React e TypeScript, integrando Playwright e axe-core para executar auditorias automatizadas e organizar os resultados por impacto, categoria e critérios WCAG.',
+      'Aplicação com Next.js, React e TypeScript integrando Playwright e axe-core para executar auditorias automatizadas em URLs e estruturar os achados por impacto e critérios WCAG.',
     conflict:
-      'Executar a auditoria em páginas externas com segurança, lidar com diferentes estados da análise e transformar os resultados técnicos em informações úteis para tomada de decisão.',
+      'Decisão técnica: classificar violações por severidade/impacto WCAG e agrupar orientações práticas de correção ajuda o time a atacar primeiro os bloqueios mais críticos em vez de se perder em ruído.',
     result:
-      'Auditoria automatizada de aplicações web acessíveis por URL pública, com detalhamento das violações, orientações de correção, filtros, score, exportação em JSON e Markdown e cobertura de testes automatizados.',
+      'Relatórios de auditoria com pontuação, filtros por impacto/critério WCAG, exportação em JSON e Markdown e 30 testes automatizados.',
     metrics: {
-      users: 'Projeto pessoal',
+      users: 'WCAG / Playwright',
       time: '2026',
       impact: '30 testes automatizados',
     },
@@ -241,21 +123,55 @@ const projects: Project[] = [
     date: '2026',
     githubUrl: 'https://github.com/Manoelah20/accessibility-lab',
     liveUrl: 'https://accessibility-lab-orcin.vercel.app',
+    hasTests: true,
   },
+
+  {
+    title: 'JobInbox',
+    category: 'Front-End',
+    challenge:
+      'Acompanhar vagas, cursos e processos seletivos espalhados por e-mails e abas gera perda de prazos e retrabalho manual para organizar dados.',
+    solution:
+      'Aplicação com Angular 21 (Signals, zoneless change detection e standalone components), design system próprio em CSS custom properties, PWA offline-first com Service Worker e extração assistida de dados.',
+    conflict:
+      'Decisão técnica: combinar suporte offline-first (PWA) com tipagem consistente de status e exportação estruturada garante acesso rápido às oportunidades mesmo com conexão instável.',
+    result:
+      'Gerenciador com CRUD, filtros, importação/exportação JSON e CSV, painel de métricas e 129 testes com Vitest em pipeline CI/CD.',
+    metrics: {
+      users: 'Angular 21 & PWA',
+      time: '2026',
+      impact: '129 testes + CI/CD',
+    },
+    tags: [
+      'Angular 21',
+      'Signals',
+      'TypeScript',
+      'Vitest',
+      'PWA',
+      'CSS Custom Properties',
+      'GitHub Actions',
+    ],
+    date: '2026',
+    githubUrl: 'https://github.com/Manoelah20/JobinBox',
+    liveUrl: 'https://jobin-box.vercel.app',
+    hasTests: true,
+  },
+
   {
     title: 'Support Desk Lite',
+    category: 'Front-End',
     challenge:
-      'Criar uma central de chamados que permita visualizar, pesquisar e organizar solicitações de suporte em uma interface clara.',
+      'Central de chamados com múltiplos status, prioridades e variações de escrita (como acentuação) pode retornar buscas inconsistentes quando os filtros são combinados.',
     solution:
-      'Dashboard desenvolvido com Next.js, React, TypeScript e Tailwind CSS, com componentes reutilizáveis, indicadores gerais, busca textual e filtros combinados por status e prioridade.',
+      'Dashboard em Next.js, React, TypeScript e Tailwind CSS com indicadores gerais, busca textual normalizada e filtros combinados por status e prioridade.',
     conflict:
-      'Manter os resultados da busca consistentes ao combinar filtros e permitir que a pesquisa encontre termos mesmo quando digitados sem acentos.',
+      'Decisão técnica: normalizar strings na busca (ignorando acentos e caixa) e aplicar filtros de forma determinística evita que um filtro de status ou prioridade anule ou distorça a pesquisa.',
     result:
-      'Central de chamados com oito registros de demonstração, indicadores de resumo, filtros funcionais e visualização dos detalhes de cada chamado.',
+      'Interface de atendimento funcional com métricas resumidas, filtros combinados consistentes e visualização detalhada de cada chamado.',
     metrics: {
-      users: 'Projeto pessoal',
+      users: 'Next.js & Tailwind',
       time: '2026',
-      impact: 'Busca e filtros funcionais',
+      impact: 'Busca normalizada + filtros',
     },
     tags: [
       'Next.js',
@@ -267,10 +183,177 @@ const projects: Project[] = [
     githubUrl: 'https://github.com/Manoelah20/support-desk-lite',
     liveUrl: 'https://support-desk-lite-chi.vercel.app/',
   },
+
+  {
+    title: 'Arremate MH — Casa de Leilões Online',
+    category: 'Full-Stack & IA',
+    challenge:
+      'Em plataformas de leilão, misturar ações de gestão de lotes com a visualização do participante cria confusão de permissões e estados inconsistentes na tela.',
+    solution:
+      'Aplicação web com React, TypeScript e Vite conectada a API REST, organizando visualização de lotes, lances e fluxos de operação em interface responsiva.',
+    conflict:
+      'Decisão técnica: separar claramente os fluxos por perfil de uso e sincronizar os estados de interface com os dados da API reduz erros de navegação durante o acompanhamento dos lotes.',
+    result:
+      'Aplicação publicada na Vercel com separação de fluxos e integração funcional com API REST.',
+    metrics: {
+      users: 'React & REST API',
+      time: '2026',
+      impact: 'Deploy na Vercel',
+    },
+    tags: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'REST API',
+      'Node.js',
+      'Express',
+    ],
+    date: '2026',
+    githubUrl: 'https://github.com/Manoelah20/Desafio-Arremate-MH',
+    liveUrl: 'https://desafio-arremate-mh.vercel.app/',
+    image: '/images/arremate-mh.png',
+  },
+
+  {
+    title: 'DevBoard',
+    category: 'Front-End',
+    challenge:
+      'Acompanhar andamento, status e detalhes de múltiplos projetos em telas pequenas ou grandes costuma exigir navegação excessiva entre páginas desconexas.',
+    solution:
+      'Aplicação em Next.js, React, TypeScript e Tailwind CSS com rotas dinâmicas, gerenciamento de projetos, ações rápidas e suporte a tema claro e escuro.',
+    conflict:
+      'Decisão técnica: centralizar o estado de status e progresso com rotas dinâmicas por projeto mantém a troca entre visão geral e detalhes previsível em desktop e mobile.',
+    result:
+      'Dashboard funcional com criação, edição, exclusão, visão detalhada por projeto e alternância de tema.',
+    metrics: {
+      users: 'Next.js & TypeScript',
+      time: '2026',
+      impact: 'CRUD + rotas dinâmicas',
+    },
+    tags: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+    ],
+    date: '2026',
+    githubUrl: 'https://github.com/Manoelah20/DevBoard',
+  },
+
+  {
+    title: 'FinderBox',
+    category: 'Front-End',
+    challenge:
+      'Ao adicionar busca e filtros sobre listas externas, a interface pode perder clareza de estado ou exibir resultados confusos quando nenhum item corresponde ao filtro.',
+    solution:
+      'Aplicação web em React e Tailwind CSS com componentes reutilizáveis, busca, filtros e integração com dados externos.',
+    conflict:
+      'Decisão técnica: desacoplar os componentes de filtro e listagem manteve a interface modular e fácil de evoluir sem quebrar a navegação.',
+    result:
+      'Aplicação funcional publicada na Vercel com busca, filtros e interface responsiva.',
+    metrics: {
+      users: 'React & Tailwind',
+      time: '2025',
+      impact: 'Deploy na Vercel',
+    },
+    tags: [
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'REST API',
+    ],
+    date: '2025',
+    githubUrl: 'https://github.com/Manoelah20/FinderBox',
+    liveUrl: 'https://finder-box.vercel.app',
+  },
+
+  {
+    title: 'Invest Simple',
+    category: 'Full-Stack & IA',
+    challenge:
+      'Simulações financeiras costumam afastar o usuário quando apresentam regras de cálculo ou resultados numéricos sem hierarquia visual clara.',
+    solution:
+      'Aplicação com Vue.js 2 e Node.js estruturando o cálculo de simulações e a apresentação dos resultados em uma interface simples.',
+    conflict:
+      'Decisão técnica: separar a lógica de cálculo da apresentação visual permitiu ajustar fórmulas e exibir os resultados de forma mais legível.',
+    result:
+      'MVP funcional publicado na Vercel demonstrando integração entre front-end, lógica de cálculo e backend.',
+    metrics: {
+      users: 'Vue.js & Node.js',
+      time: '2024',
+      impact: 'MVP publicado',
+    },
+    tags: ['Vue.js 2', 'Node.js', 'JavaScript', 'MVP'],
+    date: '2024',
+    githubUrl: 'https://github.com/Manoelah20/Invest-Simple',
+    liveUrl: 'https://invest-simple-49q7.vercel.app',
+  },
+
+  {
+    title: 'SkyCast Dashboard',
+    category: 'Front-End',
+    challenge:
+      'Consumir APIs climáticas externas exige tratar respostas assíncronas, tempo de carregamento e falhas de rede sem deixar a tela travada ou sem resposta.',
+    solution:
+      'Dashboard em React integrado à API OpenWeather, adaptando a visualização dos dados climáticos a diferentes resoluções de tela.',
+    conflict:
+      'Decisão técnica: modelar explicitamente os estados de carregamento, erro e sucesso na requisição evitou que falhas da API quebrassem a renderização da tela.',
+    result:
+      'Dashboard funcional publicado na Vercel com consulta climática e layout responsivo.',
+    metrics: {
+      users: 'React & OpenWeather',
+      time: '2024',
+      impact: 'Deploy na Vercel',
+    },
+    tags: [
+      'React',
+      'JavaScript',
+      'OpenWeather API',
+      'CSS',
+      'REST API',
+    ],
+    date: '2024',
+    githubUrl: 'https://github.com/Manoelah20/SkyCast',
+    liveUrl: 'https://skycastapp-xi.vercel.app',
+  },
+
+  {
+    title: 'SafeShield Mobile',
+    category: 'Front-End',
+    challenge:
+      'Transpor fluxos de autenticação e navegação para telas menores exige atenção a transições, espaço útil e organização de rotas mobile.',
+    solution:
+      'Aplicação mobile com React Native e Expo estruturando navegação entre telas, autenticação e organização de informações.',
+    conflict:
+      'Decisão técnica: padronizar a estrutura de rotas e componentes mobile evitou fluxos duplicados entre telas e manteve a navegação previsível.',
+    result:
+      'Aplicação mobile funcional publicada na Vercel para demonstração e estudo prático.',
+    metrics: {
+      users: 'React Native & Expo',
+      time: '2023',
+      impact: 'Deploy na Vercel',
+    },
+    tags: [
+      'React Native',
+      'Expo',
+      'TypeScript',
+      'React Navigation',
+    ],
+    date: '2023',
+    githubUrl: 'https://github.com/Manoelah20/safeshield-mobile-App',
+    liveUrl: 'https://safeshield-mobile-app.vercel.app/',
+  },
 ];
 
 export default function Projects() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] =
+    useState<ProjectCategory>('Todos');
+
+  const filteredProjects =
+    selectedCategory === 'Todos'
+      ? projects
+      : projects.filter((project) => project.category === selectedCategory);
 
   return (
     <section
@@ -278,7 +361,7 @@ export default function Projects() {
       className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20"
     >
       {/* Cabeçalho */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-10 sm:mb-12">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 sm:mb-10">
         <div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -292,22 +375,60 @@ export default function Projects() {
 
           <p className="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
             Projetos práticos desenvolvidos para aplicar conhecimentos de
-            Front-End, explorar novas tecnologias e resolver problemas reais
-            de interface e experiência do usuário.
+            Front-End, Full-Stack e IA, resolvendo problemas reais de interface,
+            arquitetura e experiência do usuário.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-slate-400">
+        <a
+          href="https://github.com/Manoelah20"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors"
+        >
           <Github size={20} />
-          <span className="text-sm">GitHub</span>
-        </div>
+          <span className="text-sm">GitHub (@Manoelah20)</span>
+        </a>
+      </div>
+
+      {/* Filtros por Categoria */}
+      <div
+        role="group"
+        aria-label="Filtrar projetos por categoria"
+        className="flex flex-wrap items-center gap-2 sm:gap-3 mb-10"
+      >
+        {categories.map((category) => {
+          const isActive = selectedCategory === category;
+          const count =
+            category === 'Todos'
+              ? projects.length
+              : projects.filter((p) => p.category === category).length;
+
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setSelectedCategory(category)}
+              aria-pressed={isActive}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all border ${
+                isActive
+                  ? 'bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 border-cyan-400/50 shadow-sm'
+                  : 'bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+              }`}
+            >
+              {category}{' '}
+              <span className="ml-1 text-xs opacity-75">({count})</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Projetos */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-        {projects.map((project, index) => (
+        {filteredProjects.map((project, index) => (
           <motion.div
             key={project.title}
+            layout
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -318,40 +439,48 @@ export default function Projects() {
             className="h-full"
           >
             <SpotlightCard className="card-vercel overflow-hidden h-full">
-            {project.image && (
-  <div className="w-full flex justify-center items-center bg-slate-950 p-3">
-    <img
-      src={project.image}
-      alt={`Captura de tela do projeto ${project.title}`}
-      className="w-full max-h-72 object-contain object-center rounded-lg"
-      loading="lazy"
-    />
-  </div>
-)}
+              {project.image && (
+                <div className="w-full flex justify-center items-center bg-slate-950 p-3">
+                  <img
+                    src={project.image}
+                    alt={`Captura de tela do projeto ${project.title}`}
+                    onClick={() => setSelectedImage(project.image!)}
+                    className="w-full max-h-72 object-contain object-center rounded-lg cursor-pointer hover:opacity-95 transition-opacity"
+                    loading="lazy"
+                  />
+                </div>
+              )}
 
-<div className="p-5 sm:p-8">
+              <div className="p-5 sm:p-8">
                 {/* Título */}
                 <div className="mb-6">
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-200 mb-2">
-                    {project.title}
-                  </h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-200">
+                      {project.title}
+                    </h3>
+                    <span className="text-xs px-2.5 py-0.5 rounded-md bg-slate-800/80 text-slate-300 border border-slate-700/70">
+                      {project.category}
+                    </span>
+                  </div>
 
                   <div className="flex items-center text-slate-500 text-sm mb-4">
                     <Calendar size={14} className="mr-1" />
                     {project.date}
                   </div>
 
-                  <span className="qa-badge inline-flex items-center gap-1">
-                    <CheckCircle size={12} />
-                    QA & Tests Certified
-                  </span>
+                  {project.hasTests && (
+                    <span className="qa-badge inline-flex items-center gap-1">
+                      <CheckCircle size={12} />
+                      QA & Tests Certified
+                    </span>
+                  )}
                 </div>
 
-                {/* Desafio */}
+                {/* Problema Real */}
                 <div className="mb-6">
                   <h4 className="text-cyan-400 font-semibold mb-2 flex items-center gap-2">
                     <TrendingUp size={16} />
-                    O Desafio
+                    Problema Real
                   </h4>
 
                   <p className="text-slate-300 leading-relaxed">
@@ -359,10 +488,10 @@ export default function Projects() {
                   </p>
                 </div>
 
-                {/* Solução */}
+                {/* Arquitetura / Implementação */}
                 <div className="mb-6">
                   <h4 className="text-blue-400 font-semibold mb-2">
-                    A Solução
+                    Solução & Arquitetura
                   </h4>
 
                   <p className="text-slate-300 leading-relaxed">
@@ -370,10 +499,10 @@ export default function Projects() {
                   </p>
                 </div>
 
-                {/* Conflito */}
+                {/* Decisão Técnica */}
                 <div className="mb-6">
                   <h4 className="text-purple-400 font-semibold mb-2">
-                    Conflito Enfrentado
+                    Decisão Técnica
                   </h4>
 
                   <p className="text-slate-300 leading-relaxed">
@@ -381,10 +510,10 @@ export default function Projects() {
                   </p>
                 </div>
 
-                {/* Resultado */}
+                {/* Resultado Verificável */}
                 <div className="mb-6">
                   <h4 className="text-emerald-400 font-semibold mb-2">
-                    Resultado Concreto
+                    Resultado Verificável
                   </h4>
 
                   <p className="text-slate-300 leading-relaxed">
@@ -397,7 +526,7 @@ export default function Projects() {
                   <div className="card-vercel p-3">
                     <div className="flex items-center gap-2 text-cyan-400 mb-1">
                       <Users size={14} />
-                      <span className="text-xs">Usuários</span>
+                      <span className="text-xs">Foco</span>
                     </div>
 
                     <p className="text-slate-200 font-semibold text-sm">
@@ -408,7 +537,7 @@ export default function Projects() {
                   <div className="card-vercel p-3">
                     <div className="flex items-center gap-2 text-blue-400 mb-1">
                       <Clock size={14} />
-                      <span className="text-xs">Timeline</span>
+                      <span className="text-xs">Ano</span>
                     </div>
 
                     <p className="text-slate-200 font-semibold text-sm">
@@ -419,7 +548,7 @@ export default function Projects() {
                   <div className="card-vercel p-3">
                     <div className="flex items-center gap-2 text-cyan-400 mb-1">
                       <TrendingUp size={14} />
-                      <span className="text-xs">Impacto</span>
+                      <span className="text-xs">Evidência</span>
                     </div>
 
                     <p className="text-slate-200 font-semibold text-sm">
@@ -507,4 +636,3 @@ export default function Projects() {
     </section>
   );
 }
-
